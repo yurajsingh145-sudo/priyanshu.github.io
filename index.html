@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Priyanshu Saroj | AI Engineer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:#0f172a;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    ::selection{
+      background:#38bdf8;
+      color:black;
+    }
+
+    nav{
+      width:100%;
+      padding:20px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:fixed;
+      top:0;
+      z-index:1000;
+      backdrop-filter:blur(10px);
+      background:rgba(15,23,42,0.7);
+    }
+
+    nav h1{
+      color:#38bdf8;
+      font-size:28px;
+    }
+
+    nav ul{
+      display:flex;
+      gap:25px;
+      list-style:none;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:white;
+      transition:0.3s;
+      font-weight:500;
+    }
+
+    nav ul li a:hover{
+      color:#38bdf8;
+    }
+
+    section{
+      min-height:100vh;
+      padding:120px 10%;
+      display:flex;
+      justify-content:center;
+      flex-direction:column;
+    }
+
+    .hero{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:40px;
+      flex-wrap:wrap;
+    }
+
+    .hero-text{
+      flex:1;
+    }
+
+    .hero-text h2{
+      font-size:55px;
+      line-height:1.2;
+    }
+
+    .hero-text span{
+      color:#38bdf8;
+    }
+
+    .hero-text p{
+      margin-top:20px;
+      color:#cbd5e1;
+      line-height:1.8;
+      font-size:17px;
+    }
+
+    .btns{
+      margin-top:30px;
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:14px 28px;
+      border:none;
+      border-radius:10px;
+      text-decoration:none;
+      color:white;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    .btn-primary{
+      background:#38bdf8;
+      color:black;
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-5px);
+    }
+
+    .btn-secondary{
+      border:2px solid #38bdf8;
+    }
+
+    .btn-secondary:hover{
+      background:#38bdf8;
+      color:black;
+    }
+
+    .hero-image{
+      flex:1;
+      display:flex;
+      justify-content:center;
+    }
+
+    .circle{
+      width:320px;
+      height:320px;
+      border-radius:50%;
+      background:linear-gradient(135deg,#38bdf8,#0ea5e9,#2563eb);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:120px;
+      font-weight:bold;
+      box-shadow:0 0 50px rgba(56,189,248,0.5);
+    }
+
+    .title{
+      font-size:42px;
+      margin-bottom:30px;
+      color:#38bdf8;
+    }
+
+    .about p,
+    .journey p{
+      line-height:2;
+      color:#dbeafe;
+      font-size:17px;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:25px;
+      margin-top:30px;
+    }
+
+    .card{
+      background:#1e293b;
+      padding:25px;
+      border-radius:18px;
+      transition:0.4s;
+      border:1px solid rgba(255,255,255,0.08);
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 0 30px rgba(56,189,248,0.2);
+    }
+
+    .card h3{
+      margin-bottom:15px;
+      color:#38bdf8;
+    }
+
+    .card p{
+      color:#cbd5e1;
+      line-height:1.8;
+    }
+
+    .skills-container{
+      display:flex;
+      flex-wrap:wrap;
+      gap:18px;
+      margin-top:30px;
+    }
+
+    .skill{
+      background:#1e293b;
+      padding:14px 22px;
+      border-radius:30px;
+      border:1px solid #38bdf8;
+      transition:0.3s;
+    }
+
+    .skill:hover{
+      background:#38bdf8;
+      color:black;
+      transform:scale(1.05);
+    }
+
+    .contact-box{
+      margin-top:30px;
+      background:#1e293b;
+      padding:40px;
+      border-radius:20px;
+      text-align:center;
+    }
+
+    .contact-box h2{
+      color:#38bdf8;
+      margin-bottom:15px;
+    }
+
+    .contact-box p{
+      color:#cbd5e1;
+      line-height:1.8;
+    }
+
+    footer{
+      text-align:center;
+      padding:30px;
+      background:#020617;
+      color:#94a3b8;
+    }
+
+    @media(max-width:900px){
+
+      nav{
+        padding:18px 6%;
+      }
+
+      nav ul{
+        gap:12px;
+        font-size:14px;
+      }
+
+      .hero{
+        flex-direction:column-reverse;
+        text-align:center;
+      }
+
+      .hero-text h2{
+        font-size:40px;
+      }
+
+      .circle{
+        width:240px;
+        height:240px;
+        font-size:80px;
+      }
+
+      section{
+        padding:120px 7%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <h1>Priyanshu</h1>
+
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#journey">Journey</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO SECTION -->
+
+  <section id="home">
+
+    <div class="hero">
+
+      <div class="hero-text">
+
+        <h2>
+          Hi, I'm <span>Priyanshu Saroj</span><br>
+          AI Developer & Data Science Enthusiast
+        </h2>
+
+        <p>
+          Passionate about Artificial Intelligence, Machine Learning,
+          Deep Learning, and building impactful real-world applications.
+          I love creating innovative AI systems, exploring modern technologies,
+          and continuously improving my skills through projects and research.
+        </p>
+
+        <div class="btns">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="#contact" class="btn btn-secondary">Contact Me</a>
+        </div>
+
+      </div>
+
+      <div class="hero-image">
+        <div class="circle">AI</div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+
+  <section id="about" class="about">
+
+    <h1 class="title">About Me</h1>
+
+    <p>
+      I am Priyanshu Saroj, an aspiring AI Engineer and developer with a strong
+      passion for solving real-world problems using Artificial Intelligence.
+      My interests include Machine Learning, Deep Learning, Natural Language Processing,
+      Computer Vision, and Generative AI.
+    </p>
+
+    <br>
+
+    <p>
+      I enjoy building projects that combine creativity with technology.
+      From sentiment analysis systems to multimodal AI applications,
+      I constantly challenge myself to learn modern frameworks,
+      experiment with innovative ideas, and create meaningful solutions.
+    </p>
+
+  </section>
+
+  <!-- JOURNEY -->
+
+  <section id="journey" class="journey">
+
+    <h1 class="title">My Journey</h1>
+
+    <p>
+      My journey in technology started with curiosity about how intelligent systems work.
+      Over time, I explored Python programming, Data Science, and Machine Learning.
+      As I progressed, I started building projects in NLP, computer vision,
+      and deep learning.
+    </p>
+
+    <br>
+
+    <p>
+      I believe learning by building is the best approach. Every project taught me
+      something valuable — from debugging models to designing interfaces and deploying applications.
+      My goal is to become a professional AI Engineer capable of building systems
+      that positively impact people and industries.
+    </p>
+
+  </section>
+
+  <!-- PROJECTS -->
+
+  <section id="projects">
+
+    <h1 class="title">Projects</h1>
+
+    <div class="cards">
+
+      <div class="card">
+        <h3>Sentiment Analysis System</h3>
+        <p>
+          Developed an NLP-based application capable of analyzing emotions
+          and sentiments from user text using machine learning techniques.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>PDF AI Assistant</h3>
+        <p>
+          Built a Retrieval-Augmented Generation application that reads PDF documents
+          and answers user questions intelligently.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Helmet Detection Model</h3>
+        <p>
+          Worked on an object detection system for identifying helmets using computer vision
+          and deep learning techniques.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Multimodal Emotion AI</h3>
+        <p>
+          Designed a multimodal AI system combining text, image, and audio inputs
+          for advanced emotion recognition.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>AI Research Projects</h3>
+        <p>
+          Explored modern AI research concepts including multimodal learning,
+          diffusion systems, and intelligent automation.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Portfolio & UI Designs</h3>
+        <p>
+          Created responsive websites and modern interfaces optimized for both
+          mobile and desktop devices.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- SKILLS -->
+
+  <section id="skills">
+
+    <h1 class="title">Skills</h1>
+
+    <div class="skills-container">
+
+      <div class="skill">Python</div>
+      <div class="skill">Machine Learning</div>
+      <div class="skill">Deep Learning</div>
+      <div class="skill">NLP</div>
+      <div class="skill">Computer Vision</div>
+      <div class="skill">Flask</div>
+      <div class="skill">TensorFlow</div>
+      <div class="skill">PyTorch</div>
+      <div class="skill">Pandas</div>
+      <div class="skill">NumPy</div>
+      <div class="skill">OpenCV</div>
+      <div class="skill">HTML</div>
+      <div class="skill">CSS</div>
+      <div class="skill">JavaScript</div>
+      <div class="skill">Git & GitHub</div>
+      <div class="skill">Data Science</div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+
+  <section id="contact">
+
+    <div class="contact-box">
+
+      <h2>Let's Connect</h2>
+
+      <p>
+        Interested in collaborating on AI projects, web applications,
+        or innovative tech ideas? Feel free to connect and explore opportunities together.
+      </p>
+
+      <br>
+
+      <p>Email: priyanshu@example.com</p>
+      <p>LinkedIn: linkedin.com/in/priyanshu</p>
+      <p>GitHub: github.com/priyanshu</p>
+
+    </div>
+
+  </section>
+
+  <footer>
+    © 2026 Priyanshu Saroj | AI Developer Portfolio
+  </footer>
+
+</body>
+</html>
